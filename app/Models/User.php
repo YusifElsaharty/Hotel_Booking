@@ -29,4 +29,12 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function booking (){
+
+    return $this->hasmany(booking::class);
+
+    }
+
+
 }
