@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Admin Dashboard | Delux Hotel</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+        <link rel="stylesheet" href="CSS/style.css">
+        <link rel="stylesheet" href="CSS/admin.css">
+        <link rel="stylesheet" href="CSS/responsive.css">
+    </head>
+    <body>
+        <header>
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fa-solid fa-hotel"></i>
+                    <span>Royal Stay</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="rooms.html">Rooms</a></li>
+                    <li><a href="admin.html" class="active">Admin</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <section class="page-header">
+            <div class="container">
+                <h1>Admin Dashboard</h1>
+                <p>Manage hotel bookings</p>
+            </div>
+        </section>
+
+        <section class="admin-section">
+            <div class="container">
+                <div class="admin-stats">
+                    <div class="stat-box">
+                        <h2 id="totalBookings">0</h2>
+                        <p>Total Bookings</p>
+                    </div>
+                    <div class="stat-box">
+                        <h2 id="totalGuests">0</h2>
+                        <p>Total Guests</p>
+                    </div>
+                </div>
+                <div class="admin-toolbar">
+                    <input type="text" id="searchBooking" placeholder="Search by guest or room...">
+                    <button id="exportCSV" class="btn">Export CSV</button>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Guest</th>
+                                <th>Room</th>
+                                <th>Guests</th>
+                                <th>Check In</th>
+                                <th>Check Out</th>
+                                <th>Total</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookingTable">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+        <script src="JS/admin.js"></script>
+    </body>
+</html>

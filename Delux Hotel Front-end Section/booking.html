@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Book Your Stay | Delux Hotel</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+        <link rel="stylesheet" href="CSS/style.css">
+        <link rel="stylesheet" href="CSS/booking.css">
+        <link rel="stylesheet" href="CSS/responsive.css">
+    </head>
+    <body>
+        <header>
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fa-solid fa-hotel"></i>
+                    <span>Royal Stay</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="rooms.html">Rooms</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="nav-buttons">
+                    <button id="themeBtn">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                </div>
+            </nav>
+        </header>
+
+        <section class="page-header">
+            <div class="container">
+                <h1>Complete Your Booking</h1>
+                <p>Fill in your information to reserve your room.</p>
+            </div>
+        </section>
+
+        <section class="booking-section">
+            <div class="container">
+                <div class="booking-grid">
+                    <div class="booking-form-container">
+                        <h2>Guest Information</h2>
+                        <form id="bookingForm">
+                            <div class="form-group">\
+                                <label>Full Name</label>
+                                <input type="text" id="fullName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" id="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="tel" id="phone" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Check In</label>
+                                    <input type="date" id="checkIn" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Check Out</label>
+                                    <input type="date" id="checkOut" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Guests</label>
+                                <input type="number" id="guests" min="1" value="1" required>
+                            </div>
+                            <button type="submit" class="btn">Confirm Booking</button>
+                        </form>
+                    </div>
+                    <aside class="booking-summary" id="bookingSummary"></aside>
+                </div>
+            </div>
+        </section>
+
+        <div id="bookingModal" class="modal">
+            <div class="modal-content">
+                <i class="fa-solid fa-circle-check success-icon"></i>
+                <h2>Booking Successful!</h2>
+                <p>Thank you for choosing Delux Hotel.</p>
+                <button id="closeModal" class="btn">Back to Home</button>
+            </div>
+        </div>
+
+        <footer>
+            <div class="container">
+                <div class="footer-bottom">
+                    <p>© 2026 Royal Stay Hotel</p>
+                </div>
+            </div>
+        </footer>
+
+        <script src="js/data.js"></script>
+        <script src="js/darkmode.js"></script>
+        <script src="js/booking.js"></script>
+    </body>
+</html>
