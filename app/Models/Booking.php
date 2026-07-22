@@ -6,24 +6,21 @@ use Illuminate\Database\Eloquent\Model;
 
 class Booking extends Model
 {
-    //
+   
 use HasFactory;
 
  protected $fillable=['user_id','room_id','start_date','end_date','number_guests'];
 
     
- public function user(){
+ public function user()
+{
+    return $this->belongsTo(User::class);
+}
 
- return this->belongto(user::class);
-
-
- }
- public function room(){
-
- return this->belongto(room::class);
-
- 
- }
+public function room()
+{
+    return $this->belongsTo(Room::class);
+}
 
 
 

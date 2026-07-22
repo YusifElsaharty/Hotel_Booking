@@ -16,11 +16,11 @@ return new class extends Migration
             $table->string('name');
             $table->integer('capacity');
             $table->decimal('price',6,2);
-            $table->boolean('available')->default(true);
+            $table->string('status')->default('available');
             $table->timestamps();
         });
     }
-
+    
     /**
      * Reverse the migrations.
      */

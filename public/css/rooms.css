@@ -1,0 +1,231 @@
+/*===== PAGE HEADER =====*/
+.page-header{
+    padding:180px 0 100px;
+    background:linear-gradient(
+        rgba(15,23,42,.75),
+        rgba(15,23,42,.75)
+    ),
+    url("../images/hero/hero3.jpg")
+    center/cover;
+    color:white;
+    text-align:center;
+}
+
+.page-header h1{
+    font-family:"Playfair Display",serif;
+    font-size:3.5rem;
+    margin-bottom:20px;
+}
+
+.page-header p{
+    max-width:650px;
+    margin:auto;
+    color:#e2e8f0;
+    font-size:1.1rem;
+}
+
+/*===== FILTERS =====*/
+.room-filters{
+    margin-top:-50px;
+    position:relative;
+    z-index:20;
+}
+
+.filter-grid{
+    background:white;
+    border-radius:20px;
+    padding:30px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    box-shadow:var(--shadow);
+}
+
+.filter-group{
+    display:flex;
+    flex-direction:column;
+}
+
+.filter-group label{
+    margin-bottom:10px;
+    font-weight:600;
+    color:var(--primary);
+}
+
+.filter-group input,
+.filter-group select{
+    padding:14px;
+    border-radius:12px;
+    border:1px solid #ddd;
+    outline:none;
+    transition:.3s;
+}
+
+.filter-group input:focus,
+.filter-group select:focus{
+    border-color:var(--secondary);
+}
+
+/*===== ALL ROOMS =====*/
+.all-rooms{
+    padding:80px 0;
+    background:var(--light);
+}
+
+.rooms-grid{
+    display:grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(320px,1fr));
+    gap:35px;
+}
+
+/*===== ROOM CARD =====*/
+.room-card{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    transition:.35s;
+}
+
+.room-card:hover{
+    transform:translateY(-10px);
+}
+
+.room-image{
+    position:relative;
+    overflow:hidden;
+}
+
+.room-image img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+    transition:.4s;
+}
+
+.room-card:hover img{
+    transform:scale(1.08);
+}
+
+.favorite-btn{
+    position:absolute;
+    top:20px;
+    right:20px;
+    width:48px;
+    height:48px;
+    border:none;
+    border-radius:50%;
+    background:white;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.favorite-btn.active{
+    background:#ef4444;
+    color:white;
+}
+
+.badge{
+    position:absolute;
+    top:20px;
+    left:20px;
+    padding:8px 16px;
+    border-radius:30px;
+    color:white;
+    font-size:.85rem;
+    font-weight:600;
+}
+
+.available{
+    background:#16A34A;
+}
+
+.booked{
+    background:#DC2626;
+}
+
+.room-content{
+    padding:25px;
+}
+
+.room-title{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
+}
+
+.room-title h3{
+    color:var(--primary);
+}
+
+.price{
+    color:var(--secondary);
+    font-size:1.2rem;
+    font-weight:700;
+}
+
+.price small{
+    color:var(--gray);
+}
+
+.rating{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:18px;
+}
+
+.stars{
+    color:#FFD700;
+}
+
+.room-content p{
+    color:var(--gray);
+    margin-bottom:20px;
+}
+
+.room-details{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:25px;
+    color:var(--gray);
+}
+
+.room-details span{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.room-footer{
+    display:flex;
+    gap:15px;
+}
+
+.room-footer .btn,
+.room-footer .btn-outline{
+    flex:1;
+    text-align:center;
+}
+
+/*===== NO RESULTS =====*/
+.no-results{
+    text-align:center;
+    padding:80px;
+}
+
+.no-results i{
+    font-size:4rem;
+    color:var(--secondary);
+    margin-bottom:20px;
+}
+
+.no-results h2{
+    margin-bottom:15px;
+    color:var(--primary);
+}
+
+.no-results p{
+    color:var(--gray);
+}
