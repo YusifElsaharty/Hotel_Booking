@@ -26,11 +26,13 @@
                     <li><a href="{{ route('rooms') }}">Rooms</a></li>
                     <li><a href="{{ route('about') }}">About</a></li>
                     <li><a href="{{ route('contact') }}">Contact</a></li>
+                   @if(Auth::check() && Auth::user()->is_admin)
                     <li><a href="{{ route('front.admin') }}">Admin</a></li>
+                   @endif
                 </ul>
                 <div class="nav-buttons">
                     <button id="themeBtn"><i class="fa-solid fa-moon"></i></button>
-                    <a href="{{ route('rooms') }}" class="book-btn" style="text-decoration: none; padding: 8px 15px; background: #cda34f; color: white; border-radius: 4px; font-size: 0.9rem;">Book Now</a>
+                    <a href="{{ route('rooms') }}" class="book-btn" style="text-decoration: none; padding: 8px 15px; background: #cda34f; color: white; border-radius: 4px; font-size: 0.9rem;">Book</a>
                     <button id="menuBtn"><i class="fa-solid fa-bars"></i></button>
                 </div>
             </nav>
@@ -38,13 +40,13 @@
 
         <section class="hero">
             <div class="slider">
-                <div class="slide active"><img src="{{ asset('images/hero/hero1.jpg') }}" alt="Luxury Hotel"></div>
-                <div class="slide"><img src="{{ asset('images/hero/hero2.jpg') }}" alt="Luxury Room"></div>
-                <div class="slide"><img src="{{ asset('images/hero/hero3.jpg') }}" alt="Swimming Pool"></div>
+                <div class="slide active"><img src="{{ asset('pic/WhatsApp Image 2026-07-22 at 11.18.46 PM.jpeg') }}" alt="Luxury Hotel"></div>
+                <div class="slide"><img src="{{ asset('pic/WhatsApp Image 2026-07-22 at 11.18.52 PM (4).jpeg') }}" alt="Luxury Room"></div>
+                <div class="slide"><img src="{{ asset('pic/WhatsApp Image 2026-07-22 at 11.18.52 PM.jpeg') }}" alt="Swimming Pool"></div>
             </div>
             <div class="hero-overlay"></div>
             <div class="hero-content">
-                <span class="welcome">Welcome to Delux Hotel</span>
+                <span  style="align-items:center"  class="welcome ">Welcome to Delux Hotel</span>
                 <h1>Luxury Hotel <br> For Your Dream Vacation</h1>
                 <p>Experience world-class hospitality, elegant rooms, premium services, and unforgettable moments.</p>
                 <div class="hero-buttons">
@@ -58,11 +60,7 @@
             <i class="fa-solid fa-chevron-down"></i>
         </div>
 
-        <section class="search-section">
-            
-               
-                   
-        </section>
+        
 
         <section class="featured" id="featured">
             <div class="container">
@@ -101,12 +99,12 @@
                     <h2>Explore Our Hotel</h2>
                 </div>
                 <div class="gallery-grid">
-                    <img src="{{ asset('images/gallery/gallery1.jpg') }}" alt="Lobby">
-                    <img src="{{ asset('images/gallery/gallery2.jpg') }}" alt="Restaurant">
-                    <img src="{{ asset('images/gallery/gallery3.jpg') }}" alt="Pool">
-                    <img src="{{ asset('images/gallery/gallery4.jpg') }}" alt="Suite">
-                    <img src="{{ asset('images/gallery/gallery5.jpg') }}" alt="Spa">
-                    <img src="{{ asset('images/gallery/gallery6.jpg') }}" alt="Gym">
+                    <img src="{{ asset('pic/dizayn-holla-gostinitcy-foto-02.jpg') }}" alt="Lobby">
+                    <img src="{{ asset('pic/al-nour-restaurant-1.jpg') }}" alt="Restaurant">
+                    <img src="{{ asset('pic/WhatsApp Image 2026-07-22 at 11.18.52 PM (3).jpeg') }}" alt="Pool">
+                    <img src="{{ asset('pic/images (1).jpg') }}" alt="Suite">
+                    <img src="{{ asset('pic/SPA-HAMMAN-1-865x1000.jpeg') }}" alt="Spa">
+                    <img src="{{ asset('pic/images.jpg') }}" alt="Gym">
                 </div>
             </div>
         </section>
@@ -131,10 +129,10 @@
                     <h2>Don't Miss This Opportunity</h2>
                 </div>
                 <div class="countdown-box">
-                    <div class="time-box"><h2 id="days">00</h2><span>Days</span></div>
-                    <div class="time-box"><h2 id="hours">00</h2><span>Hours</span></div>
-                    <div class="time-box"><h2 id="minutes">00</h2><span>Minutes</span></div>
-                    <div class="time-box"><h2 id="seconds">00</h2><span>Seconds</span></div>
+                    <div class="time-box"><h2 id="days">50</h2><span>Days</span></div>
+                    <div class="time-box"><h2 id="hours">30</h2><span>Hours</span></div>
+                    <div class="time-box"><h2 id="minutes">55</h2><span>Minutes</span></div>
+                    <div class="time-box"><h2 id="seconds">44</h2><span>Seconds</span></div>
                 </div>
             </div>
         </section>
@@ -143,19 +141,19 @@
             <div class="container">
                 <div class="stats-grid">
                     <div class="stat-card">
-                        <h2 class="counter" data-target="120">0</h2>
+                        <h2 class="counter" data-target="120">{{ $roomsCount }}</h2>
                         <p>Luxury Rooms</p>
                     </div>
                     <div class="stat-card">
-                        <h2 class="counter" data-target="6500">0</h2>
+                        <h2 class="counter" data-target="6500">150</h2>
                         <p>Happy Guests</p>
                     </div>
                     <div class="stat-card">
-                        <h2 class="counter" data-target="980">0</h2>
+                        <h2 class="counter" data-target="980">{{$bookingCount}}</h2>
                         <p>Bookings</p>
                     </div>
                     <div class="stat-card">
-                        <h2 class="counter" data-target="35">0</h2>
+                        <h2 class="counter" data-target="35">12</h2>
                         <p>Awards</p>
                     </div>
                 </div>

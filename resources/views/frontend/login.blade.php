@@ -4,11 +4,12 @@
     <meta charset="UTF-8">
     <title>Login - Delux Hotel</title>
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/login.css') }}">
 </head>
 <body style="display: flex; justify-content: center; align-items: center; height: 100vh; background: #f4f4f4;">
-    <div style="background: white; padding: 30px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); width: 400px;">
+    <div style=" padding: 30px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); width: 400px;">
         <h2 style="margin-bottom: 20px; text-align: center;">Login</h2>
-        <form action="{{ url('/login') }}" method="POST">
+        <form action="{{ url('/login') }}" method="POST"  class="login" >
             @csrf
             <div style="margin-bottom: 15px;">
                 <label style="display: block; margin-bottom: 5px;">Email</label>

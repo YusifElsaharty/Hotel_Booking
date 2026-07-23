@@ -1,0 +1,21 @@
+
+
+    body {
+        
+        background-image: url('../pic/log.jpeg') !important;
+     
+        background-size: cover;          
+        background-position: center;    
+        background-repeat: no-repeat;    
+        background-attachment: fixed;   
+
+    }
+
+
+    .login {
+       
+        background-color: rgba(255, 255, 255, 0.8); 
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }

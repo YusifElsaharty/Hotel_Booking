@@ -70,7 +70,7 @@
                 @foreach($rooms as $room)
                     <div class="room-card" style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.08); margin-bottom: 20px;">
                         <div class="room-image" style="height: 180px; overflow: hidden;">
-                            <img src="{{ asset('images/room1.jpg') }}" alt="{{ $room->name }}" style="width: 100%; height: 100%; object-fit: cover;">
+                            <img src="{{ asset('pic/' . $room->name . '.jpeg') }}" alt="{{ $room->name }}" style="width: 100%; height: 100%; object-fit: cover;">
                         </div>
                         
                         <div class="room-info" style="padding: 20px;">

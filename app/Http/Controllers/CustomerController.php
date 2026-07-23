@@ -6,28 +6,40 @@ use Illuminate\Http\Request;
 use App\Models\Room;
 use App\Models\Booking;
 use Illuminate\Support\Facades\Auth;
-use Carbon\Carbon;
 
 class CustomerController extends Controller
 {
     public function index()
     {
-        $rooms = Room::where('status', 'available')->get();
-        return view('frontend.home', compact('rooms'));
-    }
+      $rooms = Room::where('status', 'available')->get();
+
+    
+    $roomsCount = Room::count();
+    $bookingCount = Booking::count();
+    
+    
+
+    return view('frontend.home', compact('rooms', 'roomsCount', 'bookingCount'));
+}
+
+
 
     public function rooms(Request $request)
-    {
-        $type = $request->input('type');
+{
+    $query = Room::query();
 
-        if ($type && $type != 'all') {
-            $rooms = Room::where('name', 'LIKE', "%{$type}%")->get();
-        } else {
-            $rooms = Room::all();
-        }
-
-        return view('frontend.rooms', compact('rooms'));
+    if ($request->filled('query')) {
+        $query->where('name', 'LIKE', '%' . $request->input('query') . '%');
     }
+
+    if ($request->filled('type') && $request->input('type') !== 'all') {
+        $query->where('name', 'LIKE', '%' . $request->input('type') . '%');
+    }
+
+    $rooms = $query->get();
+
+    return view('frontend.rooms', compact('rooms'));
+}
 
     public function storeBooking(Request $request)
     {

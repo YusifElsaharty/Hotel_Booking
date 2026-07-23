@@ -24,7 +24,7 @@
                 <div style="margin-bottom: 15px; padding: 15px; background: #f9f9f9; border-radius: 4px;">
                     <h3>{{ $room->name }}</h3>
                     <p style="color: #cda34f; font-weight: bold;">${{ $room->price }} / night</p>
-                    <p style="color: #666; font-size: 0.9rem;">Capacity: {{ $room->capacity }} Guests</p>
+                    <p style="color: #666; font-size: 0.9rem;">Capacity: {{ $room->capacity }}   Guests</p>
                 </div>
             @endif
 

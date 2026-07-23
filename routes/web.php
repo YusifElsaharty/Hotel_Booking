@@ -16,13 +16,13 @@ Route::middleware('guest')->group(function () {
 });
 
 
+
 Route::get('/', [CustomerController::class, 'index'])->name('home');
 Route::get('/rooms', [CustomerController::class, 'rooms'])->name('rooms');
 Route::get('/rooms/search', [CustomerController::class, 'searchRooms'])->name('rooms.search');
 Route::view('/room-details', 'frontend.room_details')->name('room.details');
 Route::view('/about', 'frontend.about')->name('about');
 Route::view('/contact', 'frontend.contact')->name('contact');
-
 
 
 Route::middleware('auth')->group(function () {
@@ -34,14 +34,18 @@ Route::middleware('auth')->group(function () {
 });
 
 
-Route::middleware(['auth', 'admin'])->group(function () {
+Route::middleware(['auth', \App\Http\Middleware\IsAdmin::class])->group(function () {
     
     Route::get('/front-admin', [AdminController::class, 'dashboard'])->name('front.admin');
-    
     Route::prefix('admin')->group(function () {
         Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('admin.dashboard');
         Route::get('/rooms', [AdminController::class, 'rooms'])->name('admin.rooms');
         Route::get('/bookings', [AdminController::class, 'bookings'])->name('admin.bookings');
         Route::post('/rooms/store', [AdminController::class, 'storeRoom'])->name('admin.rooms.store');
     });
+
+    
+   
 });
+ 
+
